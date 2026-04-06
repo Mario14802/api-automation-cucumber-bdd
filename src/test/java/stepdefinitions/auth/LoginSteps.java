@@ -1,8 +1,7 @@
-package stepdefinitions;
+package stepdefinitions.auth;
 
 import assertions.ResponseAssertions;
 import context.ScenarioContext;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

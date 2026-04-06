@@ -12,7 +12,7 @@ import static io.cucumber.junit.platform.engine.Constants.FEATURES_PROPERTY_NAME
 @IncludeEngines("cucumber")
 // Point this to the folder containing your .feature files
 @ConfigurationParameter(key = FEATURES_PROPERTY_NAME, value = "src/test/resources/features")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "stepdefinitions,hooks")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "stepdefinitions.auth,hooks")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty,html:target/cucumber-report.html")
 public class TestRunner {
 }
