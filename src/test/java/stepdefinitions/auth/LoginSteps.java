@@ -6,8 +6,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
-import models.auth.request.LoginRequest;
-import models.auth.response.LoginResponse;
+import models.auth.login.LoginRequest;
+import models.auth.login.LoginResponse;
 import services.auth.AuthServices;
 
 public class LoginSteps {

@@ -1,4 +1,4 @@
-package models.auth.response;
+package models.auth.register;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;

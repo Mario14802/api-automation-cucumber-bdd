@@ -1,7 +1,7 @@
 package assertions;
 
 import io.restassured.response.Response;
-import models.auth.response.LoginResponse;
+import models.auth.login.LoginResponse;
 
 import java.util.List;
 import java.util.Map;

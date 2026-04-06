@@ -1,4 +1,4 @@
-package models.auth.response;
+package models.auth.login;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

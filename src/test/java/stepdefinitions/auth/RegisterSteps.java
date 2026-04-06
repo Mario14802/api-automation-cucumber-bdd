@@ -5,7 +5,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
-import models.auth.request.RegisterRequest;
+import models.auth.register.RegisterRequest;
 import services.auth.AuthServices;
 import assertions.ResponseAssertions;
 
