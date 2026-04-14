@@ -37,17 +37,17 @@ The framework follows a layered architecture that separates concerns and promote
 
 The codebase is organized into logical layers with clear responsibilities:
 
-| Layer | Description |
-|---|---|
-| `stepdefinitions/` | Cucumber step definitions that translate Gherkin scenarios into executable code |
-| `services/` | API service classes (e.g., `AuthServices`, `PaymentServices`) encapsulating business logic |
-| `context/` | `ScenarioContext` for sharing data between Cucumber steps within a scenario |
-| `utils/` | Utility classes like `RequestBuilder` for constructing HTTP requests |
-| `assertions/` | Response validation logic and custom assertion methods |
-| `models/` | Request and response POJOs for type-safe data handling |
-| `configbuilder/` | Configuration properties and environment-specific settings |
-| `hooks/` | Cucumber hooks for setup/teardown operations |
-| `runners/` | Test runners for executing Cucumber scenarios |
+| Layer | Description                                                                                                                         |
+|---|-------------------------------------------------------------------------------------------------------------------------------------|
+| `stepdefinitions/` | Cucumber step definitions that translate Gherkin scenarios into executable code                                                     |
+| `services/` | API service classes (e.g., `AuthServices`, `PaymentServices`) encapsulating business logic                                          |
+| `context/` | `ScenarioContext` for sharing data between Cucumber steps within a scenario                                                         |
+| `utils/` | Utility classes like `RequestBuilder` for constructing HTTP requests and `testdata` to provide test the data to bes used in testing |
+| `assertions/` | Response validation logic and custom assertion methods                                                                              |
+| `models/` | Request and response POJOs for type-safe data handling                                                                              |
+| `configbuilder/` | Configuration properties and environment-specific settings                                                                          |
+| `hooks/` | Cucumber hooks for setup/teardown operations                                                                                        |
+| `runners/` | Test runners for executing Cucumber scenarios                                                                                       |
 
 ### Framework Design
 

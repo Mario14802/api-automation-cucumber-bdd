@@ -24,47 +24,22 @@ src/
 └── test/
     ├── java/
     │   ├── assertions/
-    │   │   └── ResponseAssertions.java     # Response validation utilities
-    │   ├── configbuilder/
-    │   │   ├── PropertyConfig.java         # Configuration interface (Owner)
-    │   │   └── PropertyUtil.java           # Configuration utilities
+    │   ├── configbuilder/                         #using aeonBits Owner library for configuration management
     │   ├── context/
-    │   │   └── ScenarioContext.java        # Data sharing between steps
     │   ├── hooks/
-    │   │   └── Hooks.java                  # Cucumber hooks (setup/teardown)
     │   ├── models/
-    │   │   ├── auth/
-    │   │   │   ├── login/
-    │   │   │   │   ├── LoginRequest.java       # Login request POJO
-    │   │   │   │   └── LoginResponse.java      # Login response POJO
-    │   │   │   └── register/
-    │   │   │       ├── RegisterRequest.java    # Register request POJO
-    │   │   │       └── RegisterResponse.java   # Register response POJO
-    │   │   └── payment/
-    │   │       ├── PaymentRequest.java     # Payment request POJO
-    │   │       └── PaymentResponse.java    # Payment response POJO
     │   ├── runners/
-    │   │   └── TestRunner.java             # JUnit 5 test suite runner
     │   ├── services/
-    │   │   ├── BaseServices.java           # Base service with generic request method
-    │   │   ├── auth/
-    │   │   │   └── AuthServices.java       # Authentication API services
-    │   │   └── payment/
-    │   │       └── PaymentServices.java    # Payment API services
     │   ├── stepdefinitions/
-    │   │   └── auth/
-    │   │       ├── LoginSteps.java         # Login step definitions
-    │   │       └── RegisterSteps.java      # Register step definitions
     │   └── utils/
-    │       ├── ConfigManager.java          # Configuration manager singleton
-    │       └── RequestBuilder.java         # HTTP request builder
+            ├── testdata/
+                ├── (Test)DataLoader.java          # Loads test data from files
+    │       ├── ConfigManager.java                 # Configuration manager singleton
+    │       └── RequestBuilder.java                # HTTP request builder
     │
     └── resources/
         ├── config.properties               # Application configuration
         └── features/
-            └── auth/
-                ├── login.feature           # Login feature scenarios
-                └── register.feature        # Register feature scenarios
 ```
 
 ## 🔄 Architecture Flow

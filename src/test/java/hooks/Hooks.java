@@ -6,7 +6,7 @@ import context.ScenarioContext;
 
 public class Hooks {
 
-    private  ScenarioContext context;
+    private final ScenarioContext context;
 
     public Hooks(ScenarioContext context) {
         this.context = context;
@@ -19,7 +19,9 @@ public class Hooks {
 
     @After
     public void afterScenario() {
-        System.out.println("Scenario finished");
+        System.out.println("Finished Scenario: " );
+        System.out.println("Status: " );
+        System.out.println("=================================");
         context.clear();
     }
 }

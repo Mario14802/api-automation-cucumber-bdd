@@ -8,19 +8,26 @@ import io.restassured.response.Response;
 import models.auth.register.RegisterRequest;
 import services.auth.AuthServices;
 import assertions.ResponseAssertions;
+import utils.testdata.AuthDataLoader; // <-- new import
 
 public class RegisterSteps {
 
-    private final AuthServices authService = new AuthServices();
+    private final AuthServices authService;
     private final ScenarioContext context;
 
-    public RegisterSteps(ScenarioContext context) {
+    public RegisterSteps(ScenarioContext context, AuthServices authService) {
+        this.authService = authService;
         this.context = context;
     }
 
     // -------------------- GIVEN --------------------
     @Given("the user prepares a registration request with {string}, {string}, {string}")
-    public void prepareRegistrationRequest(String username, String email, String password) {
+    public void prepareRegistrationRequest(String usernameKey, String emailKey, String passwordKey) {
+        // Resolve actual values from keys
+        String username = AuthDataLoader.resolveUsername(usernameKey);
+        String email = AuthDataLoader.resolveEmail(emailKey);
+        String password = AuthDataLoader.resolvePassword(passwordKey);
+
         RegisterRequest request = new RegisterRequest(username, email, password);
         context.set("registerRequest", request);
     }
@@ -37,12 +44,6 @@ public class RegisterSteps {
     @Then("the Register response status should be {int}")
     public void validateStatusCode(int expectedStatus) {
         Response response = (Response) context.get("registerResponse");
-
-        // If registration success, accept 201 as valid
-        if (expectedStatus == 200 && response.statusCode() == 201) {
-            expectedStatus = 201;
-        }
-
         ResponseAssertions.assertStatusCode(response, expectedStatus);
     }
 

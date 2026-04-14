@@ -53,6 +53,16 @@
       <scope>test</scope>
     </dependency>
 
+
+    <!-- Cucumber HTML Reporting -->
+    <!-- Source: https://mvnrepository.com/artifact/net.masterthought/cucumber-reporting -->
+    <dependency>
+      <groupId>net.masterthought</groupId>
+      <artifactId>cucumber-reporting</artifactId>
+      <version>5.9.0</version>
+      <scope>compile</scope>
+    </dependency>
+
     <dependency>
       <groupId>io.rest-assured</groupId>
       <artifactId>rest-assured</artifactId>
@@ -104,6 +114,9 @@
           <includes>
             <include>**/TestRunner.java</include>
           </includes>
+          <systemPropertyVariables>
+            <cucumber.options>--plugin html:target/cucumber-html-report</cucumber.options>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
     </plugins>

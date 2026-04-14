@@ -1,6 +1,7 @@
+@LoginFeature
 Feature: User Login API
   Users sign in to the system using different credentials and receive a token for authentication
-scenario outline is used because it is a template for multiple test cases with different input data. It allows us to run the same test steps with various combinations of username, password, expected status,
+  scenario outline is used because it is a template for multiple test cases with different input data. It allows us to run the same test steps with various combinations of username, password, expected status,
   and message.
 
   Scenario Outline: Login with different credentials
@@ -10,7 +11,8 @@ scenario outline is used because it is a template for multiple test cases with d
 
 
     Examples:
-      | username                   | password        | status | message              |
-      | mario.atef720@gmail.com    | M123456789@m    | 200    | success              |
-      | mario@mail.com             | wrong           | 401    | Unauthorized  |
-      |                            |                 | 400    | validation error     |
+      | username        | password        | status |
+      | valid email     | valid password  | 200    |
+      | invalid email   | valid password  | 401    |
+      | valid email     | invalid password| 401    |
+      | empty           | empty           | 400    |

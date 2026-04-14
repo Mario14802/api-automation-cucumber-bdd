@@ -1,35 +1,36 @@
 package services;
 
+import context.ScenarioContext;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import utils.RequestBuilder;
 
-public class BaseServices {
+public abstract class BaseServices  {
+    protected ScenarioContext context;
 
-    protected Response sendRequest(Method method, String path, Object body) {
-        return prepareRequest(method, body)
-                .request(method, path)
-                .then()
-                .extract().response();
+    public BaseServices(ScenarioContext context) {
+        this.context = context;
     }
 
-    private RequestSpecification prepareRequest(Method method, Object body) {
-        var request = RequestBuilder.getRequest();
+    protected Response sendRequest(Method method, String path, Object body, boolean requiresAuth) {
 
-        switch (method) {
-            case POST:
-            case PUT:
-            case PATCH:
-                if (body != null) request.body(body);
-                break;
+        String token = (String) context.get("token");
 
-            case GET:
-            case DELETE:
-                // no body
-                break;
+        RequestSpecification request = RequestBuilder.getRequest(token, requiresAuth);
+
+        if (body != null &&
+                (method == Method.POST || method == Method.PUT || method == Method.PATCH)) {
+            request.body(body);
         }
 
-        return request;
+        request.log().all();
+
+        Response response = request.request(method, path);
+
+        response.then().log().all();
+
+        return response;
     }
+
 }

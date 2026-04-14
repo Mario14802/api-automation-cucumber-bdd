@@ -9,19 +9,25 @@ import io.restassured.response.Response;
 import models.auth.login.LoginRequest;
 import models.auth.login.LoginResponse;
 import services.auth.AuthServices;
+import utils.testdata.AuthDataLoader;
 
 public class LoginSteps {
 
-    private final AuthServices authService = new AuthServices();
+    private final AuthServices authService;
     private final ScenarioContext context;
 
-    public LoginSteps(ScenarioContext context) {
+    public LoginSteps(ScenarioContext context, AuthServices authService) {
+        this.authService = authService;
         this.context = context;
     }
 
-    // Fixed: Using {string} to capture the data from the Examples table
+    // Using TestDataResolver for login data
     @Given("the user prepares login request with {string} and {string}")
-    public void theUserPreparesLoginRequestWith(String email, String password) {
+    public void theUserPreparesLoginRequestWith(String emailKey, String passwordKey) {
+        // Resolve actual values using AuthDataResolver
+        String email = AuthDataLoader.resolveEmail(emailKey);
+        String password = AuthDataLoader.resolvePassword(passwordKey);
+
         LoginRequest request = new LoginRequest(email, password);
         context.set("loginRequest", request);
     }
@@ -44,16 +50,5 @@ public class LoginSteps {
         Response response = (Response) context.get("loginResponse");
         ResponseAssertions.assertStatusCode(response, expectedStatus);
     }
-/*
-    @And("the response should contain {string}")
-    public void theResponseShouldContain(String expectedMessage) {
-        Response response = (Response) context.get("loginResponse");
-        String actualMessage = response.jsonPath().getString("message");
-
-        if (actualMessage == null || !actualMessage.contains(expectedMessage)) {
-            throw new AssertionError("Expected message to contain '" + expectedMessage +
-                    "' but got '" + actualMessage + "'");
-        }
-    }*/
 
 }
