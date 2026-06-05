@@ -4,7 +4,6 @@ import context.ScenarioContext;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 import models.payment.PaymentRequest;
-import utils.RequestBuilder;
 //import org.apache.http.client.methods.RequestBuilder;
 import services.BaseServices;
 

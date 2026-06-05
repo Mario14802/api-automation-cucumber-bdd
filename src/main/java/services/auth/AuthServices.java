@@ -6,7 +6,6 @@ import io.restassured.response.Response;
 import models.auth.login.LoginRequest;
 import models.auth.register.RegisterRequest;
 import services.BaseServices;
-import utils.RequestBuilder;
 
 import static io.restassured.RestAssured.post;
 

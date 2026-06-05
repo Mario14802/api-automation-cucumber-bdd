@@ -1,8 +1,9 @@
 package hooks;
 
+import context.ScenarioContext;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import context.ScenarioContext;
+import io.cucumber.java.Scenario;
 
 public class Hooks {
 
@@ -13,15 +14,23 @@ public class Hooks {
     }
 
     @Before
-    public void beforeScenario() {
-        System.out.println("Starting Scenario...");
+    public void beforeScenario(Scenario scenario) {
+        System.out.println("\n=================================");
+        System.out.println(" Starting Scenario: " + scenario.getName());
+        System.out.println("Thread: " + Thread.currentThread().getName());
+        System.out.println("Tags: " + scenario.getSourceTagNames());
+        System.out.println("=================================\n");
     }
 
     @After
-    public void afterScenario() {
-        System.out.println("Finished Scenario: " );
-        System.out.println("Status: " );
-        System.out.println("=================================");
+    public void afterScenario(Scenario scenario) {
+
+        System.out.println("\n=================================");
+        System.out.println(" Finished Scenario: " + scenario.getName());
+        System.out.println("Status: " + scenario.getStatus());
+        System.out.println("Thread: " + Thread.currentThread().getName());
+        System.out.println("=================================\n");
+
         context.clear();
     }
 }

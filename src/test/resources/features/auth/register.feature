@@ -10,8 +10,12 @@ Feature: User Registration API
 
     Examples:
       | usernameKey           | emailKey          | passwordKey       | status | expectedMessage                           |
-      | new username          | valid email       | valid password    | 201    | Registration successful                   |
-      | new username          | example email     | valid password    | 400    | This username is already taken            |
+      | fresh username        | fresh email       | valid password    | 201    | Registration successful                   |
+      | new username          | example email     | valid password    | 409    | not yet confirmed                         |
       | unique username       | existing email    | valid password    | 400    | An account with this email already exists |
       | existing username     | invalid email     | valid password    | 400    | One or more validation errors occurred    |
-      | another new username  | example email     | valid password    | 400    | not existing gmail                        |
+      | another new username  | example email     | valid password    | 409    | not yet confirmed                         |
+      | new username          | malformed email   | valid password    | 400    | One or more validation errors occurred    |
+      | new username          | valid email       | weak password     | 400    | One or more validation errors occurred    |
+      | new username          | valid email       | short password    | 400    | One or more validation errors occurred    |
+      | new username          | valid email       | empty             | 400    | One or more validation errors occurred    |

@@ -8,7 +8,7 @@ import io.restassured.response.Response;
 import models.auth.register.RegisterRequest;
 import services.auth.AuthServices;
 import assertions.ResponseAssertions;
-import utils.testdata.AuthDataLoader; // <-- new import
+import testdata.AuthDataLoader; // <-- new import
 
 public class RegisterSteps {
 
